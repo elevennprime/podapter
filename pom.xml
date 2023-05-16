@@ -22,6 +22,7 @@
     <module>streaming-service</module>
     <module>storageService</module>
       <module>payment-service</module>
+      <module>extractorService</module>
   </modules>
 
   <properties>
