@@ -26,6 +26,31 @@ services:
       - postgres
     restart: unless-stopped
 
+  discovery-server:
+    image: podapter/discovery-server:latest
+    container_name: discovery-server
+    ports:
+      - "8761:8761"
+    environment:
+      - SPRING_PROFILES_ACTIVE=docker
+    networks:
+      - spring
+  apigw:
+    image: podapter/api-gateway:latest
+    container_name: apigw
+    volumes:
+      - ./api-gateway/public.key:/app/classes/main/config/public.key
+    environment:
+      - SPRING_PROFILES_ACTIVE=docker
+    ports:
+      - "8080:8080"
+    depends_on:
+      - discovery-server
+    networks:
+      - spring
+
 networks:
   postgres:
+    driver: bridge
+  spring:
     driver: bridge
